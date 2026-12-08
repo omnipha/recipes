@@ -11,7 +11,8 @@ Omnipha splits phone bring-up from phone applications:
 2. **Mobile interface (`omnipha/deck`, `omnipha/keel`, `omnipha/rudder`)**:
    Omnipha's shell, Wayland compositor and on-screen keyboard. Their source is imported; packaging and binary renaming are not finished.
 3. **Recipes (`omnipha/recipes`)**:
-   Kernel, hardware adaptation, firmware, minimal Alpine Linux, SSH key injection, container runtime.
+   Modular software packages, services and configs that turn the phone into a dedicated appliance (Home Assistant sensor, AI agent host, 3D printer controller).
+
 Instead of building hundreds of monolithic images for every device-and-use-case combination, devices boot a clean base image. The desired recipes are applied at image build time or via `omnipha.yaml` during first boot.
 
 ## How a Recipe works
