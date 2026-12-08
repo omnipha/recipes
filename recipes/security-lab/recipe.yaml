@@ -23,6 +23,7 @@ packages:
   - wireless-tools
   - curl
   - tmux
+  - openssh-server
 
 config:
   UI_MODE:
@@ -36,7 +37,7 @@ config:
 
 services:
   host_services:
-    - sshd
+    - ssh
 
 hooks:
   first_boot: "setup.sh"

@@ -18,11 +18,12 @@ packages:
   - nodejs
   - npm
   - python3
-  - py3-pip
+  - python3-pip
   - git
   - tmux
   - curl
   - jq
+  - openssh-server
 
 config:
   AGENT_FRAMEWORK:
@@ -36,7 +37,7 @@ config:
 
 services:
   host_services:
-    - sshd
+    - ssh
 
 hooks:
   first_boot: "setup.sh"

@@ -2,14 +2,14 @@
 
 This document defines the structure, schema, and lifecycle of an Omnipha Recipe.
 
-> **Debian direction:** the target base is Debian with Debian packages (`apt`). The `apk`, Alpine package and OpenRC wording below describes the old transitional Alpine/postmarketOS path. Debian package names, service handling (systemd) and a Debian build path are not specified or tested yet.
+> **Debian standard:** the base is Debian with Debian packages (`apt`) managed via systemd. `apk`, Alpine package names and OpenRC below refer to the old transitional Alpine/postmarketOS path. Package names in this repo are Debian trixie names (existence verified in trixie arm64/amd64 metadata); no recipe has been tested on a device running a Debian image.
 
 ## Architecture
 
 Omnipha separates device hardware enablement from application setups:
 
 ```
-[ Device Layer ]   omnipha/ports   (kernel, firmware, drivers, minimal Alpine Linux today; Debian is the target)
+[ Device Layer ]   omnipha/ports   (kernel, firmware, drivers, Debian base)
          │
 [ Base Image ]     omnipha/images  (boots headless with SSH key, container runtime)
          │
@@ -53,7 +53,7 @@ requirements:
   wifi: required        # required | optional | none
   bluetooth: optional   # required | optional | none
 
-# Packages installed directly on the host (if any). Names are currently Alpine; Debian is the target
+# Packages installed directly on the host (if any). Names are Debian (trixie) package names
 packages:
   - mosquitto-clients
   - v4l-utils
@@ -79,7 +79,7 @@ config:
 # Services managed by the recipe
 services:
   compose_file: "docker-compose.yaml"   # relative path if containers are used
-  host_services: []                     # OpenRC services to enable, e.g. ["sshd"]
+  host_services: []                     # systemd units to enable, e.g. ["ssh"]
 
 # First-boot hook (executed once during first boot provisioning)
 hooks:
@@ -112,7 +112,7 @@ recipes:
 2. SSH key injection into `/root/.ssh/authorized_keys` and default user.
 3. For each recipe in `recipes`:
    - Checks hardware requirements against `/etc/omnipha/device.yaml`. Warns if optional parts are missing, halts recipe if required parts are missing.
-   - Installs listed packages (old path: `apk add` with Alpine names; target: `apt` with Debian names, not implemented).
+   - Installs listed Debian packages via `apt-get install` (old transitional path was `apk add` with Alpine names).
    - Renders environment variables into `/etc/omnipha/recipes/<id>.env`.
    - Runs `setup.sh` hook if present.
    - Starts container stack via `docker compose -f docker-compose.yaml up -d` if present.

@@ -4,7 +4,7 @@ Turns an Omnipha phone into an always-on headless host for autonomous AI coding 
 
 ## Stack
 
-- **Node.js 22 & Python 3.12**: Runtime environments for agent toolchains.
+- **Node.js & Python 3 (Debian trixie ships Node 20.x, Python 3.13)**: Runtime environments for agent toolchains.
 - **Git & GitHub CLI**: Autonomous repository operations and pull requests.
 - **tmux**: Persistent loopback sessions for worker monitoring and shift supervisor triggers.
 - **ZRAM Swap**: Configured swap space to prevent OOM errors during compiler runs and agent reasoning passes.
