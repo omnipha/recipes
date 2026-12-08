@@ -2,12 +2,14 @@
 
 This document defines the structure, schema, and lifecycle of an Omnipha Recipe.
 
+> **Debian direction:** the target base is Debian with Debian packages (`apt`). The `apk`, Alpine package and OpenRC wording below describes the old transitional Alpine/postmarketOS path. Debian package names, service handling (systemd) and a Debian build path are not specified or tested yet.
+
 ## Architecture
 
 Omnipha separates device hardware enablement from application setups:
 
 ```
-[ Device Layer ]   omnipha/ports   (kernel, firmware, drivers, minimal Alpine Linux)
+[ Device Layer ]   omnipha/ports   (kernel, firmware, drivers, minimal Alpine Linux today; Debian is the target)
          │
 [ Base Image ]     omnipha/images  (boots headless with SSH key, container runtime)
          │
@@ -51,7 +53,7 @@ requirements:
   wifi: required        # required | optional | none
   bluetooth: optional   # required | optional | none
 
-# Alpine packages installed directly on the host (if any)
+# Packages installed directly on the host (if any). Names are currently Alpine; Debian is the target
 packages:
   - mosquitto-clients
   - v4l-utils
@@ -110,7 +112,7 @@ recipes:
 2. SSH key injection into `/root/.ssh/authorized_keys` and default user.
 3. For each recipe in `recipes`:
    - Checks hardware requirements against `/etc/omnipha/device.yaml`. Warns if optional parts are missing, halts recipe if required parts are missing.
-   - Installs listed Alpine packages (`apk add`).
+   - Installs listed packages (old path: `apk add` with Alpine names; target: `apt` with Debian names, not implemented).
    - Renders environment variables into `/etc/omnipha/recipes/<id>.env`.
    - Runs `setup.sh` hook if present.
    - Starts container stack via `docker compose -f docker-compose.yaml up -d` if present.

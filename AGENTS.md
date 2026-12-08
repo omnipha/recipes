@@ -7,6 +7,7 @@ This repository holds modular software recipes for Omnipha Linux phones.
 - **English only**: all docs, code comments, recipes, and commit messages.
 - **Self-contained**: each recipe lives in `recipes/<id>/` and must not depend on files in other recipe directories.
 - **Interface stack**: display recipes use omnipha/deck, omnipha/keel and omnipha/rudder as the target sources. Do not assume those projects are already packaged or installed.
+- **Debian target**: the target base is Debian with Debian packages. Existing Alpine package names and `apk` steps are the old transitional path. Do not claim Debian package names are verified until tested on a Debian image.
 - **Headless-first**: all core services must be fully operational without a physical display attached unless the recipe explicitly targets display interaction (e.g. `kiosk`).
 - **One recipe per pull request**: keep pull requests atomic and focused.
 - **Sign commits**: `git commit -s`.

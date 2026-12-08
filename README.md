@@ -15,10 +15,14 @@ Omnipha splits phone bring-up from phone applications:
 
 Instead of building hundreds of monolithic images for every device-and-use-case combination, devices boot a clean base image. The desired recipes are applied at image build time or via `omnipha.yaml` during first boot.
 
+## Debian direction
+
+The target base is **Debian**, so recipes should end up with **Debian packages** (`apt`). Current `recipe.yaml` files still list Alpine package names and `SPEC.md` still describes `apk add`; this is the **old transitional Alpine path**. The Debian package names have not been mapped or tested, and no recipe has been applied on a Debian image. The Debian build path is open in [omnipha/builder](https://github.com/omnipha/builder) (pmbootstrap cannot build Debian).
+
 ## How a Recipe works
 
 Every recipe is a self-contained directory under `recipes/<id>/`:
-- `recipe.yaml`: metadata, hardware requirements, alpine packages, container definitions, ports, and environment variables.
+- `recipe.yaml`: metadata, hardware requirements, packages (currently Alpine names, Debian is the target), container definitions, ports, and environment variables.
 - `docker-compose.yaml` (optional): containerized services.
 - `setup.sh` (optional): post-install host configuration.
 - `README.md`: description, required hardware, configuration options.
